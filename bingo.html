@@ -250,6 +250,12 @@
             border: 1px solid #a5d6a7;
         }
         
+        .error {
+            background-color: #ffe6e6;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+        
         .stats {
             display: flex;
             justify-content: space-around;
@@ -309,6 +315,11 @@
         .pattern.active {
             background-color: #7b68ee;
             color: white;
+        }
+        
+        .pattern.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
         
         .win-message {
@@ -514,6 +525,7 @@
         let gameStarted = false;
         let currentPattern = 'horizontal';
         let winConditionMet = false;
+        let winningCells = [];
 
         // Elementos DOM
         const gradeScreen = document.getElementById('grade-screen');
@@ -554,12 +566,19 @@
             // Agregar event listeners a los patrones
             patternElements.forEach(pattern => {
                 pattern.addEventListener('click', () => {
-                    if (gameStarted) return; // No cambiar patrón durante el juego
-
+                    // Permitir cambiar el patrón en cualquier momento
                     patternElements.forEach(p => p.classList.remove('active'));
                     pattern.classList.add('active');
                     currentPattern = pattern.dataset.pattern;
                     patternInfo.textContent = `Patrón: ${getPatternName(currentPattern)}`;
+
+                    // Actualizar estado del botón BINGO
+                    checkBingoButton();
+
+                    // Si ya hay un patrón ganador, resaltarlo
+                    if (winConditionMet) {
+                        highlightWinningCells();
+                    }
                 });
             });
 
@@ -604,6 +623,7 @@
             gameTime = 0;
             gameStarted = true;
             winConditionMet = false;
+            winningCells = [];
 
             // Actualizar contadores
             numbersCalledDisplay.textContent = calledNumbers.length;
@@ -789,7 +809,7 @@
         // Verificar condición de victoria
         function checkWinCondition() {
             const cardSize = currentDifficulty.cardSize;
-            const markedCells = document.querySelectorAll('.bingo-cell[data-marked="true"]');
+            winningCells = [];
 
             // Convertir a matriz para facilitar la verificación
             const markedMatrix = [];
@@ -829,7 +849,16 @@
                         break;
                     }
                 }
-                if (complete) return true;
+                if (complete) {
+                    // Guardar las celdas ganadoras
+                    for (let j = 0; j < cardSize; j++) {
+                        winningCells.push({
+                            row: i,
+                            col: j
+                        });
+                    }
+                    return true;
+                }
             }
             return false;
         }
@@ -845,7 +874,16 @@
                         break;
                     }
                 }
-                if (complete) return true;
+                if (complete) {
+                    // Guardar las celdas ganadoras
+                    for (let i = 0; i < cardSize; i++) {
+                        winningCells.push({
+                            row: i,
+                            col: j
+                        });
+                    }
+                    return true;
+                }
             }
             return false;
         }
@@ -861,16 +899,57 @@
                 if (!markedMatrix[i][cardSize - 1 - i]) diagonal2 = false;
             }
 
-            return diagonal1 || diagonal2;
+            if (diagonal1) {
+                // Guardar las celdas ganadoras (diagonal principal)
+                for (let i = 0; i < cardSize; i++) {
+                    winningCells.push({
+                        row: i,
+                        col: i
+                    });
+                }
+                return true;
+            }
+
+            if (diagonal2) {
+                // Guardar las celdas ganadoras (diagonal secundaria)
+                for (let i = 0; i < cardSize; i++) {
+                    winningCells.push({
+                        row: i,
+                        col: cardSize - 1 - i
+                    });
+                }
+                return true;
+            }
+
+            return false;
         }
 
         // Verificar cuatro esquinas
         function checkFourCorners(markedMatrix) {
             const cardSize = markedMatrix.length;
-            return markedMatrix[0][0] &&
-                markedMatrix[0][cardSize - 1] &&
-                markedMatrix[cardSize - 1][0] &&
-                markedMatrix[cardSize - 1][cardSize - 1];
+            const corners = [{
+                row: 0,
+                col: 0
+            }, {
+                row: 0,
+                col: cardSize - 1
+            }, {
+                row: cardSize - 1,
+                col: 0
+            }, {
+                row: cardSize - 1,
+                col: cardSize - 1
+            }];
+
+            for (const corner of corners) {
+                if (!markedMatrix[corner.row][corner.col]) {
+                    return false;
+                }
+            }
+
+            // Guardar las celdas ganadoras
+            winningCells = [...corners];
+            return true;
         }
 
         // Verificar cartón lleno
@@ -879,6 +958,16 @@
             for (let i = 0; i < cardSize; i++) {
                 for (let j = 0; j < cardSize; j++) {
                     if (!markedMatrix[i][j]) return false;
+                }
+            }
+
+            // Guardar todas las celdas como ganadoras
+            for (let i = 0; i < cardSize; i++) {
+                for (let j = 0; j < cardSize; j++) {
+                    winningCells.push({
+                        row: i,
+                        col: j
+                    });
                 }
             }
             return true;
@@ -909,9 +998,16 @@
 
         // Resaltar celdas ganadoras
         function highlightWinningCells() {
+            // Primero quitar todas las animaciones
             const cells = document.querySelectorAll('.bingo-cell');
             cells.forEach(cell => {
-                if (cell.dataset.marked === 'true') {
+                cell.classList.remove('bingo');
+            });
+
+            // Luego resaltar solo las celdas ganadoras
+            winningCells.forEach(cellPos => {
+                const cell = document.querySelector(`.bingo-cell[data-row="${cellPos.row}"][data-col="${cellPos.col}"]`);
+                if (cell) {
                     cell.classList.add('bingo');
                 }
             });

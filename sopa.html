@@ -110,6 +110,8 @@
             border-collapse: collapse;
             margin: 0 auto;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            touch-action: none;
+            /* Mejora la interacción táctil */
         }
         
         td {
@@ -508,10 +510,14 @@
                         cell.addEventListener('mouseover', continueSelection);
                         cell.addEventListener('mouseup', endSelection);
 
-                        // Para dispositivos táctiles
-                        cell.addEventListener('touchstart', startSelectionTouch);
-                        cell.addEventListener('touchmove', continueSelectionTouch);
-                        cell.addEventListener('touchend', endSelection);
+                        // Para dispositivos táctiles - mejorado
+                        cell.addEventListener('touchstart', handleTouchStart, {
+                            passive: false
+                        });
+                        cell.addEventListener('touchmove', handleTouchMove, {
+                            passive: false
+                        });
+                        cell.addEventListener('touchend', handleTouchEnd);
 
                         row.appendChild(cell);
                     }
@@ -628,8 +634,10 @@
                 }
             }
 
-            // Función para iniciar la selección (táctil)
-            function startSelectionTouch(e) {
+            // Manejo de eventos táctiles - mejorado
+            let touchStartCell = null;
+
+            function handleTouchStart(e) {
                 e.preventDefault();
                 isSelecting = true;
                 selectionDirection = null;
@@ -640,8 +648,76 @@
                 const cell = element && element.tagName === 'TD' ? element : element.closest('td');
 
                 if (cell) {
+                    touchStartCell = cell;
                     selectCell(cell);
                 }
+            }
+
+            function handleTouchMove(e) {
+                if (!isSelecting) return;
+                e.preventDefault();
+
+                const touch = e.touches[0];
+                const element = document.elementFromPoint(touch.clientX, touch.clientY);
+                const cell = element && element.tagName === 'TD' ? element : element.closest('td');
+
+                if (cell && !selectedCells.includes(cell)) {
+                    // Si es la primera celda, simplemente seleccionar
+                    if (selectedCells.length === 0) {
+                        selectCell(cell);
+                        return;
+                    }
+
+                    const lastCell = selectedCells[selectedCells.length - 1];
+                    const lastRow = parseInt(lastCell.dataset.row);
+                    const lastCol = parseInt(lastCell.dataset.col);
+                    const currentRow = parseInt(cell.dataset.row);
+                    const currentCol = parseInt(cell.dataset.col);
+
+                    const rowDiff = currentRow - lastRow;
+                    const colDiff = currentCol - lastCol;
+
+                    // Si es la segunda celda, establecer dirección
+                    if (selectedCells.length === 1) {
+                        // Para la segunda celda, cualquier dirección es válida
+                        // (horizontal, vertical o diagonal)
+                        selectionDirection = [rowDiff, colDiff];
+                        selectCell(cell);
+                    }
+                    // Para más de 2 celdas, verificar consistencia de dirección
+                    else if (selectedCells.length > 1) {
+                        // Verificar si la nueva celda mantiene la misma dirección
+                        // Para diagonales, necesitamos verificar que mantiene la misma relación
+                        if (selectionDirection[0] === 0 && selectionDirection[1] === 0) {
+                            // Dirección cero no es válida
+                            return;
+                        }
+
+                        // Calcular la relación de dirección actual
+                        const currentDirection = [rowDiff, colDiff];
+
+                        // Verificar si mantiene la misma dirección (misma relación rowDiff/colDiff)
+                        // Para evitar divisiones por cero, usamos una comparación más flexible
+                        const isSameDirection =
+                            (selectionDirection[0] === 0 && currentDirection[0] === 0 &&
+                                Math.sign(selectionDirection[1]) === Math.sign(currentDirection[1])) || // Ambas verticales
+                            (selectionDirection[1] === 0 && currentDirection[1] === 0 &&
+                                Math.sign(selectionDirection[0]) === Math.sign(currentDirection[0])) || // Ambas horizontales
+                            (selectionDirection[0] !== 0 && selectionDirection[1] !== 0 && // Ambas diagonales
+                                Math.sign(selectionDirection[0]) === Math.sign(currentDirection[0]) &&
+                                Math.sign(selectionDirection[1]) === Math.sign(currentDirection[1]));
+
+                        if (isSameDirection) {
+                            selectCell(cell);
+                        }
+                    }
+                }
+            }
+
+            function handleTouchEnd(e) {
+                e.preventDefault();
+                isSelecting = false;
+                touchStartCell = null;
             }
 
             // Función para continuar la selección (ratón) - CORREGIDA
@@ -665,67 +741,37 @@
                     const rowDiff = currentRow - lastRow;
                     const colDiff = currentCol - lastCol;
 
-                    // Normalizar la dirección (solo -1, 0, 1)
-                    const normRowDiff = rowDiff === 0 ? 0 : rowDiff > 0 ? 1 : -1;
-                    const normColDiff = colDiff === 0 ? 0 : colDiff > 0 ? 1 : -1;
-
                     // Si es la segunda celda, establecer dirección
                     if (selectedCells.length === 1) {
-                        selectionDirection = [normRowDiff, normColDiff];
+                        // Para la segunda celda, cualquier dirección es válida
+                        // (horizontal, vertical o diagonal)
+                        selectionDirection = [rowDiff, colDiff];
                         selectCell(cell);
                     }
                     // Para más de 2 celdas, verificar consistencia de dirección
                     else if (selectedCells.length > 1) {
-                        // Verificar si la nueva celda sigue la dirección establecida
-                        if (selectionDirection &&
-                            normRowDiff === selectionDirection[0] &&
-                            normColDiff === selectionDirection[1]) {
-                            selectCell(cell);
+                        // Verificar si la nueva celda mantiene la misma dirección
+                        // Para diagonales, necesitamos verificar que mantiene la misma relación
+                        if (selectionDirection[0] === 0 && selectionDirection[1] === 0) {
+                            // Dirección cero no es válida
+                            return;
                         }
-                    }
-                }
-            }
 
-            // Función para continuar la selección (táctil) - CORREGIDA
-            function continueSelectionTouch(e) {
-                if (!isSelecting) return;
-                e.preventDefault();
+                        // Calcular la relación de dirección actual
+                        const currentDirection = [rowDiff, colDiff];
 
-                const touch = e.touches[0];
-                const element = document.elementFromPoint(touch.clientX, touch.clientY);
-                const cell = element && element.tagName === 'TD' ? element : element.closest('td');
+                        // Verificar si mantiene la misma dirección (misma relación rowDiff/colDiff)
+                        // Para evitar divisiones por cero, usamos una comparación más flexible
+                        const isSameDirection =
+                            (selectionDirection[0] === 0 && currentDirection[0] === 0 &&
+                                Math.sign(selectionDirection[1]) === Math.sign(currentDirection[1])) || // Ambas verticales
+                            (selectionDirection[1] === 0 && currentDirection[1] === 0 &&
+                                Math.sign(selectionDirection[0]) === Math.sign(currentDirection[0])) || // Ambas horizontales
+                            (selectionDirection[0] !== 0 && selectionDirection[1] !== 0 && // Ambas diagonales
+                                Math.sign(selectionDirection[0]) === Math.sign(currentDirection[0]) &&
+                                Math.sign(selectionDirection[1]) === Math.sign(currentDirection[1]));
 
-                if (cell && !selectedCells.includes(cell)) {
-                    // Si es la primera celda, simplemente seleccionar
-                    if (selectedCells.length === 0) {
-                        selectCell(cell);
-                        return;
-                    }
-
-                    const lastCell = selectedCells[selectedCells.length - 1];
-                    const lastRow = parseInt(lastCell.dataset.row);
-                    const lastCol = parseInt(lastCell.dataset.col);
-                    const currentRow = parseInt(cell.dataset.row);
-                    const currentCol = parseInt(cell.dataset.col);
-
-                    const rowDiff = currentRow - lastRow;
-                    const colDiff = currentCol - lastCol;
-
-                    // Normalizar la dirección (solo -1, 0, 1)
-                    const normRowDiff = rowDiff === 0 ? 0 : rowDiff > 0 ? 1 : -1;
-                    const normColDiff = colDiff === 0 ? 0 : colDiff > 0 ? 1 : -1;
-
-                    // Si es la segunda celda, establecer dirección
-                    if (selectedCells.length === 1) {
-                        selectionDirection = [normRowDiff, normColDiff];
-                        selectCell(cell);
-                    }
-                    // Para más de 2 celdas, verificar consistencia de dirección
-                    else if (selectedCells.length > 1) {
-                        // Verificar si la nueva celda sigue la dirección establecida
-                        if (selectionDirection &&
-                            normRowDiff === selectionDirection[0] &&
-                            normColDiff === selectionDirection[1]) {
+                        if (isSameDirection) {
                             selectCell(cell);
                         }
                     }

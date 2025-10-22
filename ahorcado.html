@@ -11,6 +11,8 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            /* Mejorar experiencia táctil */
         }
         
         body {
@@ -18,9 +20,13 @@
             min-height: 100vh;
             color: #333;
             padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         
         .container {
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             background-color: white;
@@ -28,6 +34,8 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             padding: 30px;
             margin-top: 20px;
+            display: flex;
+            flex-direction: column;
         }
         
         header {
@@ -75,6 +83,7 @@
             flex-direction: column;
             align-items: center;
             margin-bottom: 20px;
+            width: 100%;
         }
         
         .hangman-drawing {
@@ -178,6 +187,8 @@
             gap: 10px;
             margin: 20px 0;
             flex-wrap: wrap;
+            padding: 0 10px;
+            width: 100%;
         }
         
         .letter {
@@ -203,6 +214,8 @@
             justify-content: center;
             max-width: 500px;
             margin: 20px auto;
+            padding: 0 10px;
+            width: 100%;
         }
         
         .key {
@@ -216,11 +229,20 @@
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
         
         .key:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(123, 104, 238, 0.3);
+        }
+        
+        .key:active:not(:disabled) {
+            transform: translateY(1px);
         }
         
         .key:disabled {
@@ -239,6 +261,7 @@
             justify-content: center;
             gap: 15px;
             flex-wrap: wrap;
+            width: 100%;
         }
         
         button {
@@ -252,11 +275,20 @@
             cursor: pointer;
             transition: all 0.3s;
             min-width: 160px;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
         
         button:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(123, 104, 238, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(1px);
         }
         
         button:disabled {
@@ -273,6 +305,7 @@
             border-radius: 8px;
             font-weight: 500;
             display: none;
+            width: 100%;
         }
         
         .success {
@@ -296,6 +329,7 @@
             border-radius: 10px;
             flex-wrap: wrap;
             gap: 15px;
+            width: 100%;
         }
         
         .stat-item {
@@ -337,6 +371,8 @@
             border-radius: 8px;
             padding: 5px;
             margin-top: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         
         .difficulty-btn {
@@ -347,6 +383,10 @@
             cursor: pointer;
             border-radius: 5px;
             transition: all 0.3s;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
         
         .difficulty-btn.active {
@@ -361,6 +401,7 @@
             border-radius: 10px;
             margin: 20px 0;
             display: none;
+            width: 100%;
         }
         
         .completion-message h3 {
@@ -373,7 +414,76 @@
             margin-bottom: 15px;
         }
         
+        .hint-section {
+            text-align: center;
+            margin: 15px 0;
+            width: 100%;
+        }
+        
+        .hint-btn {
+            background: linear-gradient(to right, #ffa726, #ff9800);
+            min-width: 120px;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .category {
+            text-align: center;
+            margin: 10px 0;
+            font-style: italic;
+            color: #7b68ee;
+        }
+        /* Animación para las letras cuando se adivinan */
+        
+        @keyframes letterReveal {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .letter.revealed {
+            animation: letterReveal 0.5s ease;
+        }
+        /* Mejoras para tablets */
+        
+        @media (max-width: 1024px) {
+            .container {
+                padding: 25px;
+            }
+            h1 {
+                font-size: 32px;
+            }
+            .key {
+                width: 38px;
+                height: 38px;
+                font-size: 17px;
+            }
+            .letter {
+                width: 35px;
+                height: 35px;
+                font-size: 22px;
+            }
+        }
+        /* Mejoras para tablets pequeñas y móviles grandes */
+        
         @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            h2 {
+                font-size: 20px;
+            }
             .key {
                 width: 35px;
                 height: 35px;
@@ -387,6 +497,7 @@
             button {
                 min-width: 140px;
                 padding: 10px 15px;
+                font-size: 15px;
             }
             .hangman-drawing {
                 width: 150px;
@@ -427,7 +538,76 @@
             .gallows-rope {
                 left: 67px;
             }
+            .keyboard {
+                max-width: 400px;
+                gap: 6px;
+            }
+            .instructions {
+                padding: 15px;
+            }
+            .stats {
+                padding: 12px;
+            }
         }
+        /* Mejoras para móviles medianos */
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+                margin-top: 10px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            h2 {
+                font-size: 18px;
+            }
+            .key {
+                width: 32px;
+                height: 32px;
+                font-size: 15px;
+            }
+            .letter {
+                width: 28px;
+                height: 28px;
+                font-size: 18px;
+            }
+            button {
+                min-width: 130px;
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            .keyboard {
+                max-width: 350px;
+                gap: 5px;
+            }
+            .word-display {
+                gap: 5px;
+            }
+            .instructions {
+                padding: 12px;
+                font-size: 14px;
+            }
+            .stats {
+                padding: 10px;
+            }
+            .stat-item {
+                min-width: 100px;
+            }
+            .stat-value {
+                font-size: 20px;
+            }
+            .game-area {
+                gap: 20px;
+            }
+            .controls {
+                gap: 10px;
+            }
+        }
+        /* Mejoras para móviles pequeños */
         
         @media (max-width: 480px) {
             .key {
@@ -438,35 +618,173 @@
             .letter {
                 width: 25px;
                 height: 25px;
-                font-size: 18px;
-            }
-            .container {
-                padding: 15px;
+                font-size: 16px;
             }
             button {
                 min-width: 120px;
-                padding: 8px 12px;
-                font-size: 14px;
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+            .keyboard {
+                max-width: 320px;
+                gap: 4px;
+            }
+            .hangman-drawing {
+                width: 130px;
+                height: 180px;
+            }
+            .head {
+                width: 25px;
+                height: 25px;
+                top: 40px;
+                left: 52px;
+            }
+            .body {
+                top: 65px;
+                left: 59px;
+                height: 60px;
+            }
+            .left-arm,
+            .right-arm,
+            .left-leg,
+            .right-leg {
+                width: 25px;
+            }
+            .left-arm {
+                top: 80px;
+                left: 34px;
+            }
+            .right-arm {
+                top: 80px;
+                left: 59px;
+            }
+            .left-leg {
+                top: 115px;
+                left: 34px;
+            }
+            .right-leg {
+                top: 115px;
+                left: 59px;
+            }
+            .gallows-rope {
+                left: 59px;
+            }
+            .gallows-base {
+                width: 120px;
+                left: 20px;
+            }
+            .gallows-pole {
+                left: 20px;
+                height: 160px;
+            }
+            .gallows-top {
+                width: 80px;
+                left: 30px;
+            }
+            .difficulty-selector {
+                flex-direction: column;
+                width: 100%;
+                max-width: 200px;
+            }
+            .difficulty-btn {
+                width: 100%;
+                margin: 2px 0;
             }
         }
+        /* Mejoras para móviles muy pequeños */
         
-        .hint-section {
-            text-align: center;
-            margin: 15px 0;
+        @media (max-width: 360px) {
+            .key {
+                width: 28px;
+                height: 28px;
+                font-size: 13px;
+            }
+            .keyboard {
+                max-width: 300px;
+            }
+            .letter {
+                width: 22px;
+                height: 22px;
+                font-size: 15px;
+            }
+            button {
+                min-width: 110px;
+                padding: 7px 9px;
+                font-size: 12px;
+            }
+            .hangman-drawing {
+                width: 120px;
+                height: 160px;
+            }
+            .head {
+                width: 22px;
+                height: 22px;
+                top: 35px;
+                left: 49px;
+            }
+            .body {
+                top: 57px;
+                left: 54px;
+                height: 55px;
+            }
+            .left-arm,
+            .right-arm,
+            .left-leg,
+            .right-leg {
+                width: 22px;
+            }
+            .left-arm {
+                top: 70px;
+                left: 32px;
+            }
+            .right-arm {
+                top: 70px;
+                left: 54px;
+            }
+            .left-leg {
+                top: 102px;
+                left: 32px;
+            }
+            .right-leg {
+                top: 102px;
+                left: 54px;
+            }
+            .gallows-rope {
+                left: 54px;
+            }
+            .gallows-base {
+                width: 110px;
+            }
+            .gallows-pole {
+                height: 140px;
+            }
+            .gallows-top {
+                width: 70px;
+            }
         }
+        /* Mejora para orientación horizontal en móviles */
         
-        .hint-btn {
-            background: linear-gradient(to right, #ffa726, #ff9800);
-            min-width: 120px;
-            padding: 8px 15px;
-            font-size: 14px;
-        }
-        
-        .category {
-            text-align: center;
-            margin: 10px 0;
-            font-style: italic;
-            color: #7b68ee;
+        @media (max-height: 500px) and (orientation: landscape) {
+            .container {
+                padding: 15px;
+            }
+            .game-area {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .hangman-container {
+                flex: 1;
+                max-width: 200px;
+            }
+            .keyboard-container {
+                flex: 2;
+            }
+            .keyboard {
+                max-width: 100%;
+            }
+            .controls {
+                margin-top: 10px;
+            }
         }
     </style>
 </head>
@@ -677,6 +995,7 @@
                         letterElem.classList.add('letter');
                         if (guessedLetters.includes(letter)) {
                             letterElem.textContent = letter;
+                            letterElem.classList.add('revealed');
                         }
                     }
 
@@ -703,6 +1022,17 @@
 
                     key.addEventListener('click', function() {
                         guessLetter(letter);
+                    });
+
+                    // Mejorar la experiencia táctil
+                    key.addEventListener('touchstart', function(e) {
+                        e.preventDefault();
+                        this.style.transform = 'scale(0.95)';
+                    });
+
+                    key.addEventListener('touchend', function(e) {
+                        e.preventDefault();
+                        this.style.transform = '';
                     });
 
                     keyboard.appendChild(key);

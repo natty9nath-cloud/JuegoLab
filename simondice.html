@@ -168,11 +168,17 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            touch-action: manipulation;
         }
         
         .action-btn:hover:not(:disabled) {
             transform: translateY(-5px);
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .action-btn:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
         }
         
         .action-btn:disabled {
@@ -245,11 +251,17 @@
             cursor: pointer;
             transition: all 0.3s;
             min-width: 160px;
+            touch-action: manipulation;
         }
         
         button:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(123, 104, 238, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(123, 104, 238, 0.3);
         }
         
         button:disabled {
@@ -341,6 +353,7 @@
             cursor: pointer;
             border-radius: 5px;
             transition: all 0.3s;
+            touch-action: manipulation;
         }
         
         .difficulty-btn.active {
@@ -391,76 +404,12 @@
             transition: width 0.1s linear;
         }
         
-        @media (max-width: 900px) {
-            .actions {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .simon-display {
-                width: 250px;
-                height: 250px;
-            }
-            .simon-face {
-                width: 120px;
-                height: 120px;
-            }
-            .action-btn {
-                height: 100px;
-                font-size: 16px;
-            }
-            .action-icon {
-                font-size: 30px;
-            }
-            button {
-                min-width: 140px;
-                padding: 10px 15px;
-            }
-            .actions {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .simon-display {
-                width: 200px;
-                height: 200px;
-            }
-            .simon-face {
-                width: 100px;
-                height: 100px;
-            }
-            .simon-eye {
-                width: 20px;
-                height: 20px;
-            }
-            .simon-mouth {
-                width: 40px;
-                height: 15px;
-            }
-            .action-btn {
-                height: 80px;
-                font-size: 14px;
-            }
-            .action-icon {
-                font-size: 24px;
-            }
-            .container {
-                padding: 15px;
-            }
-            button {
-                min-width: 120px;
-                padding: 8px 12px;
-                font-size: 14px;
-            }
-            .command-display {
-                font-size: 22px;
-                min-height: 60px;
-            }
-            .actions {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .next-command-indicator {
+            font-size: 18px;
+            color: #7b68ee;
+            margin: 10px 0;
+            text-align: center;
+            min-height: 30px;
         }
         
         .score-display {
@@ -534,6 +483,117 @@
                 opacity: 1;
             }
         }
+        
+        .countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #7b68ee;
+            margin: 10px 0;
+        }
+        /* Media Queries para responsividad */
+        
+        @media (max-width: 900px) {
+            .actions {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .simon-display {
+                width: 250px;
+                height: 250px;
+            }
+            .simon-face {
+                width: 120px;
+                height: 120px;
+            }
+            .action-btn {
+                height: 100px;
+                font-size: 16px;
+            }
+            .action-icon {
+                font-size: 30px;
+            }
+            button {
+                min-width: 140px;
+                padding: 10px 15px;
+            }
+            .actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .command-display {
+                font-size: 24px;
+                min-height: 70px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .simon-display {
+                width: 200px;
+                height: 200px;
+            }
+            .simon-face {
+                width: 100px;
+                height: 100px;
+            }
+            .simon-eye {
+                width: 20px;
+                height: 20px;
+            }
+            .simon-mouth {
+                width: 40px;
+                height: 15px;
+            }
+            .action-btn {
+                height: 80px;
+                font-size: 14px;
+            }
+            .action-icon {
+                font-size: 24px;
+            }
+            .container {
+                padding: 15px;
+            }
+            button {
+                min-width: 120px;
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            .command-display {
+                font-size: 22px;
+                min-height: 60px;
+            }
+            .actions {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            h2 {
+                font-size: 22px;
+            }
+            .instructions {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .actions {
+                grid-template-columns: 1fr;
+            }
+            .action-btn {
+                height: 70px;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            button {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
     </style>
 </head>
 
@@ -571,6 +631,8 @@
             <div class="command-display" id="commandDisplay">
                 ¡Presiona "Comenzar" para iniciar!
             </div>
+
+            <div class="next-command-indicator" id="nextCommandIndicator"></div>
 
             <div class="progress-bar">
                 <div class="progress" id="progressBar"></div>
@@ -678,6 +740,9 @@
             let simonSays = false;
             let commandTimeout;
             let progressInterval;
+            let nextCommandTimeout;
+            let countdownInterval;
+            let gameDuration = 180; // 3 minutos en segundos
 
             // Comandos disponibles
             const commands = [
@@ -695,6 +760,7 @@
 
             // Elementos del DOM
             const commandDisplay = document.getElementById('commandDisplay');
+            const nextCommandIndicator = document.getElementById('nextCommandIndicator');
             const scoreValue = document.getElementById('scoreValue');
             const streakValue = document.getElementById('streakValue');
             const timerElem = document.getElementById('timer');
@@ -731,7 +797,9 @@
                 timerElem.textContent = 'Tiempo: 0s';
                 commandDisplay.textContent = '¡Presiona "Comenzar" para iniciar!';
                 commandDisplay.className = 'command-display';
+                nextCommandIndicator.textContent = '';
                 progressBar.style.width = '100%';
+                progressBar.style.background = 'linear-gradient(to right, #7b68ee, #98fb98)';
 
                 // Deshabilitar botones de acción
                 actionButtons.forEach(btn => {
@@ -745,11 +813,14 @@
 
                 // Ocultar mensaje de finalización
                 completionMessage.style.display = 'none';
+                messageDiv.style.display = 'none';
 
                 // Detener temporizador si está activo
                 clearInterval(timerInterval);
                 clearTimeout(commandTimeout);
                 clearInterval(progressInterval);
+                clearTimeout(nextCommandTimeout);
+                clearInterval(countdownInterval);
             }
 
             // Función para comenzar el juego
@@ -769,12 +840,35 @@
                 timerInterval = setInterval(function() {
                     timer++;
                     timerElem.textContent = `Tiempo: ${timer}s`;
+
+                    // Finalizar el juego después del tiempo establecido
+                    if (timer >= gameDuration) {
+                        endGame();
+                    }
                 }, 1000);
 
-                // Generar primer comando
-                generateCommand();
+                // Mostrar indicador de próximo comando
+                nextCommandIndicator.textContent = '¡Prepárate! El primer comando viene en...';
+                startCountdown(3);
 
                 showMessage('¡El juego ha comenzado! Presta atención a Simón.', 'success');
+            }
+
+            // Función para la cuenta regresiva antes de un comando
+            function startCountdown(seconds) {
+                let countdown = seconds;
+                nextCommandIndicator.textContent = `¡Prepárate! El siguiente comando viene en ${countdown}...`;
+
+                countdownInterval = setInterval(function() {
+                    countdown--;
+                    if (countdown > 0) {
+                        nextCommandIndicator.textContent = `¡Prepárate! El siguiente comando viene en ${countdown}...`;
+                    } else {
+                        clearInterval(countdownInterval);
+                        nextCommandIndicator.textContent = '';
+                        generateCommand();
+                    }
+                }, 1000);
             }
 
             // Función para pausar el juego
@@ -794,6 +888,8 @@
                 clearInterval(timerInterval);
                 clearTimeout(commandTimeout);
                 clearInterval(progressInterval);
+                clearTimeout(nextCommandTimeout);
+                clearInterval(countdownInterval);
 
                 showMessage('Juego en pausa. Presiona "Comenzar" para continuar.', 'success');
             }
@@ -828,21 +924,22 @@
                 let timeToRespond;
                 switch (currentDifficulty) {
                     case 'easy':
-                        timeToRespond = 8000; // Aumentado de 5000 a 8000
+                        timeToRespond = 10000; // 10 segundos
                         break;
                     case 'medium':
-                        timeToRespond = 6000; // Aumentado de 3500 a 6000
+                        timeToRespond = 8000; // 8 segundos
                         break;
                     case 'hard':
-                        timeToRespond = 4000; // Aumentado de 2000 a 4000
+                        timeToRespond = 6000; // 6 segundos
                         break;
                     default:
-                        timeToRespond = 8000;
+                        timeToRespond = 10000;
                 }
 
                 // Iniciar barra de progreso
                 let timeLeft = timeToRespond;
                 progressBar.style.width = '100%';
+                progressBar.style.background = 'linear-gradient(to right, #7b68ee, #98fb98)';
 
                 clearInterval(progressInterval);
                 progressInterval = setInterval(function() {
@@ -888,8 +985,18 @@
                     simonDisplay.style.transform = 'scale(1)';
                 }, 300);
 
+                // Limpiar temporizadores
+                clearTimeout(commandTimeout);
+                clearInterval(progressInterval);
+
                 // Esperar un poco antes del siguiente comando
-                setTimeout(generateCommand, 1500);
+                clearTimeout(nextCommandTimeout);
+                nextCommandTimeout = setTimeout(() => {
+                    if (gameActive) {
+                        nextCommandIndicator.textContent = '¡Bien hecho! Siguiente comando en...';
+                        startCountdown(2);
+                    }
+                }, 1000);
             }
 
             // Función para manejar cuando no se actúa correctamente (cuando Simón no dijo)
@@ -899,8 +1006,18 @@
                 updateScore();
                 showMessage('¡Bien! No te dejaste engañar. +5 puntos', 'success');
 
+                // Limpiar temporizadores
+                clearTimeout(commandTimeout);
+                clearInterval(progressInterval);
+
                 // Esperar un poco antes del siguiente comando
-                setTimeout(generateCommand, 1500);
+                clearTimeout(nextCommandTimeout);
+                nextCommandTimeout = setTimeout(() => {
+                    if (gameActive) {
+                        nextCommandIndicator.textContent = '¡Excelente decisión! Siguiente comando en...';
+                        startCountdown(2);
+                    }
+                }, 1000);
             }
 
             // Función para manejar una acción incorrecta
@@ -915,8 +1032,18 @@
                     simonDisplay.classList.remove('shake');
                 }, 800);
 
+                // Limpiar temporizadores
+                clearTimeout(commandTimeout);
+                clearInterval(progressInterval);
+
                 // Esperar un poco antes del siguiente comando
-                setTimeout(generateCommand, 1500);
+                clearTimeout(nextCommandTimeout);
+                nextCommandTimeout = setTimeout(() => {
+                    if (gameActive) {
+                        nextCommandIndicator.textContent = 'Siguiente comando en...';
+                        startCountdown(3);
+                    }
+                }, 1500);
             }
 
             // Función para actualizar la puntuación
@@ -962,6 +1089,8 @@
                 clearInterval(timerInterval);
                 clearTimeout(commandTimeout);
                 clearInterval(progressInterval);
+                clearTimeout(nextCommandTimeout);
+                clearInterval(countdownInterval);
 
                 // Mostrar mensaje de finalización
                 completionMessage.style.display = 'block';
@@ -979,156 +1108,71 @@
                 }, 3000);
             }
 
-            // Eventos para los botones de acción
-            document.getElementById('actionLevantarMano').addEventListener('click', function() {
+            // Función para manejar la acción del jugador
+            function handlePlayerAction(actionId) {
                 if (!gameActive) return;
 
                 clearTimeout(commandTimeout);
                 clearInterval(progressInterval);
 
-                if (simonSays && currentCommand.includes('levantar')) {
+                // Verificar si la acción es correcta
+                const actionMap = {
+                    'actionLevantarMano': 'levantar la mano',
+                    'actionSentarse': 'sentarse',
+                    'actionSaltar': 'saltar',
+                    'actionGirar': 'girar',
+                    'actionBailar': 'bailar',
+                    'actionAplaudir': 'aplaudir',
+                    'actionTocarNariz': 'tocar la nariz',
+                    'actionAgacharse': 'agacharse',
+                    'actionMoverCabeza': 'mover la cabeza',
+                    'actionCerrarOjos': 'cerrar los ojos'
+                };
+
+                const expectedAction = actionMap[actionId];
+
+                if (simonSays && currentCommand === expectedAction) {
                     handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('levantar')) {
+                } else if (!simonSays && currentCommand === expectedAction) {
                     handleIncorrectAction();
                 } else {
                     // Acción incorrecta (botón incorrecto)
                     handleIncorrectAction();
                 }
-            });
+            }
 
-            document.getElementById('actionSentarse').addEventListener('click', function() {
-                if (!gameActive) return;
+            // Función para reproducir comandos con voz masculina
+            function speakCommand(text) {
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
 
-                clearTimeout(commandTimeout);
-                clearInterval(progressInterval);
+                    // Configurar voz masculina
+                    utterance.rate = 1.0;
+                    utterance.pitch = 0.9;
+                    utterance.volume = 1;
 
-                if (simonSays && currentCommand.includes('sentar')) {
-                    handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('sentar')) {
-                    handleIncorrectAction();
-                } else {
-                    handleIncorrectAction();
+                    // Intentar encontrar una voz masculina
+                    const voices = speechSynthesis.getVoices();
+                    const maleVoices = voices.filter(voice =>
+                        voice.lang.includes('es') &&
+                        (voice.name.includes('Masculino') || voice.name.includes('Hombre') ||
+                            voice.name.includes('Male') || voice.name.includes('Google español') ||
+                            voice.name.includes('Microsoft David') || voice.name.includes('Carlos'))
+                    );
+
+                    if (maleVoices.length > 0) {
+                        utterance.voice = maleVoices[0];
+                    }
+
+                    speechSynthesis.speak(utterance);
                 }
-            });
+            }
 
-            document.getElementById('actionSaltar').addEventListener('click', function() {
-                if (!gameActive) return;
-
-                clearTimeout(commandTimeout);
-                clearInterval(progressInterval);
-
-                if (simonSays && currentCommand.includes('saltar')) {
-                    handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('saltar')) {
-                    handleIncorrectAction();
-                } else {
-                    handleIncorrectAction();
-                }
-            });
-
-            document.getElementById('actionGirar').addEventListener('click', function() {
-                if (!gameActive) return;
-
-                clearTimeout(commandTimeout);
-                clearInterval(progressInterval);
-
-                if (simonSays && currentCommand.includes('girar')) {
-                    handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('girar')) {
-                    handleIncorrectAction();
-                } else {
-                    handleIncorrectAction();
-                }
-            });
-
-            document.getElementById('actionBailar').addEventListener('click', function() {
-                if (!gameActive) return;
-
-                clearTimeout(commandTimeout);
-                clearInterval(progressInterval);
-
-                if (simonSays && currentCommand.includes('bailar')) {
-                    handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('bailar')) {
-                    handleIncorrectAction();
-                } else {
-                    handleIncorrectAction();
-                }
-            });
-
-            document.getElementById('actionAplaudir').addEventListener('click', function() {
-                if (!gameActive) return;
-
-                clearTimeout(commandTimeout);
-                clearInterval(progressInterval);
-
-                if (simonSays && currentCommand.includes('aplaudir')) {
-                    handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('aplaudir')) {
-                    handleIncorrectAction();
-                } else {
-                    handleIncorrectAction();
-                }
-            });
-
-            document.getElementById('actionTocarNariz').addEventListener('click', function() {
-                if (!gameActive) return;
-
-                clearTimeout(commandTimeout);
-                clearInterval(progressInterval);
-
-                if (simonSays && currentCommand.includes('tocar')) {
-                    handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('tocar')) {
-                    handleIncorrectAction();
-                } else {
-                    handleIncorrectAction();
-                }
-            });
-
-            document.getElementById('actionAgacharse').addEventListener('click', function() {
-                if (!gameActive) return;
-
-                clearTimeout(commandTimeout);
-                clearInterval(progressInterval);
-
-                if (simonSays && currentCommand.includes('agachar')) {
-                    handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('agachar')) {
-                    handleIncorrectAction();
-                } else {
-                    handleIncorrectAction();
-                }
-            });
-
-            document.getElementById('actionMoverCabeza').addEventListener('click', function() {
-                if (!gameActive) return;
-
-                clearTimeout(commandTimeout);
-                clearInterval(progressInterval);
-
-                if (simonSays && currentCommand.includes('mover')) {
-                    handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('mover')) {
-                    handleIncorrectAction();
-                } else {
-                    handleIncorrectAction();
-                }
-            });
-
-            document.getElementById('actionCerrarOjos').addEventListener('click', function() {
-                if (!gameActive) return;
-
-                clearTimeout(commandTimeout);
-                clearInterval(progressInterval);
-
-                if (simonSays && currentCommand.includes('cerrar')) {
-                    handleCorrectAction();
-                } else if (!simonSays && currentCommand.includes('cerrar')) {
-                    handleIncorrectAction();
-                } else {
-                    handleIncorrectAction();
-                }
+            // Eventos para los botones de acción
+            actionButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    handlePlayerAction(this.id);
+                });
             });
 
             // Evento para el botón de comenzar juego
@@ -1169,12 +1213,18 @@
                 });
             });
 
-            // Finalizar el juego después de 3 minutos (180 segundos)
-            setTimeout(() => {
-                if (gameActive) {
-                    endGame();
+            // Modificar la función generateCommand para incluir voz
+            const originalGenerateCommand = generateCommand;
+            generateCommand = function() {
+                originalGenerateCommand();
+
+                // Reproducir el comando con voz
+                if (simonSays) {
+                    speakCommand(`Simón dice: ${currentCommand}`);
+                } else {
+                    speakCommand(currentCommand);
                 }
-            }, 180000);
+            };
         });
     </script>
 </body>

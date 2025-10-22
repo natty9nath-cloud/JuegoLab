@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>La Búsqueda del Conejo 🐇</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -12,13 +12,15 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            /* Elimina el resaltado azul en móviles */
         }
         
         body {
             background: linear-gradient(135deg, #e0f7fa, #f0e6f5);
             min-height: 100vh;
             color: #333;
-            padding: 20px;
+            padding: 10px;
         }
         
         .container {
@@ -27,61 +29,78 @@
             background-color: white;
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-            margin-top: 20px;
+            padding: 20px;
+            margin-top: 10px;
         }
         
         header {
             text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
             border-bottom: 2px solid #4CAF50;
         }
         
         h1 {
             color: #4CAF50;
-            font-size: 36px;
-            margin-bottom: 10px;
+            font-size: clamp(24px, 5vw, 36px);
+            /* Tamaño adaptable */
+            margin-bottom: 8px;
         }
         
         h2 {
             color: #388E3C;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
+            font-size: clamp(18px, 4vw, 24px);
         }
         
         h3 {
             color: #666;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             font-weight: normal;
+            font-size: clamp(14px, 3vw, 18px);
         }
         
         .instructions {
             background-color: #f1f8e9;
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             border-left: 4px solid #4CAF50;
+            font-size: clamp(14px, 3vw, 16px);
+        }
+        
+        .instructions ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .instructions li {
+            margin-bottom: 5px;
         }
         
         .grade-selector {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             justify-content: center;
-            margin: 20px 0;
+            margin: 15px 0;
         }
         
         .grade-btn {
             background: #f0f0f0;
             border: 2px solid #ddd;
-            padding: 10px 15px;
+            padding: 10px 12px;
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.3s;
             font-weight: 500;
+            font-size: clamp(12px, 2.5vw, 16px);
+            flex: 1 1 120px;
+            /* Flexibilidad para adaptarse */
         }
         
-        .grade-btn:hover {
+        .grade-btn:hover,
+        .grade-btn:focus {
             background: #e0e0e0;
         }
         
@@ -93,25 +112,30 @@
         
         .difficulty-info {
             text-align: center;
-            margin: 10px 0;
-            padding: 10px;
+            margin: 8px 0;
+            padding: 8px;
             background: #f1f8e9;
             border-radius: 8px;
             border-left: 4px solid #4CAF50;
+            font-size: clamp(14px, 3vw, 16px);
         }
         
         .game-area {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 30px;
-            margin-bottom: 30px;
+            gap: 20px;
+            margin-bottom: 20px;
         }
         
         .camera-container {
             width: 100%;
             max-width: 640px;
-            height: 480px;
+            height: 50vh;
+            /* Altura relativa a la pantalla */
+            max-height: 480px;
+            min-height: 250px;
+            /* Altura mínima para móviles */
             background-color: #f5f5f5;
             border-radius: 10px;
             overflow: hidden;
@@ -136,28 +160,32 @@
             justify-content: center;
             background-color: rgba(0, 0, 0, 0.5);
             color: white;
-            font-size: 24px;
+            font-size: clamp(16px, 4vw, 24px);
             text-align: center;
-            padding: 20px;
+            padding: 15px;
         }
         
         .object-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 10px;
             justify-content: center;
-            margin: 20px 0;
+            margin: 15px 0;
+            width: 100%;
         }
         
         .object-item {
             background-color: #f1f8e9;
-            padding: 15px 20px;
+            padding: 12px 15px;
             border-radius: 8px;
             font-weight: 500;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             transition: all 0.3s;
+            flex: 1 1 140px;
+            /* Flexibilidad para adaptarse */
+            font-size: clamp(12px, 2.5vw, 16px);
         }
         
         .object-item.found {
@@ -186,10 +214,10 @@
         
         .controls {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 15px;
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 10px;
             flex-wrap: wrap;
         }
         
@@ -197,20 +225,23 @@
             background: linear-gradient(to right, #4CAF50, #8BC34A);
             color: white;
             border: none;
-            padding: 12px 25px;
+            padding: 12px 20px;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: clamp(14px, 3vw, 16px);
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
-            min-width: 160px;
+            min-width: 140px;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
+            flex: 1 1 140px;
+            /* Flexibilidad para adaptarse */
         }
         
-        button:hover {
+        button:hover,
+        button:focus {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
         }
@@ -224,11 +255,12 @@
         
         .message {
             text-align: center;
-            padding: 15px;
-            margin: 20px 0;
+            padding: 12px;
+            margin: 15px 0;
             border-radius: 8px;
             font-weight: 500;
             display: none;
+            font-size: clamp(14px, 3vw, 16px);
         }
         
         .success {
@@ -246,48 +278,51 @@
         .stats {
             display: flex;
             justify-content: space-around;
-            margin-top: 20px;
-            padding: 15px;
+            margin-top: 15px;
+            padding: 12px;
             background-color: #f5f5f5;
             border-radius: 10px;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 10px;
         }
         
         .stat-item {
             text-align: center;
-            min-width: 120px;
+            min-width: 100px;
+            flex: 1 1 100px;
         }
         
         .stat-value {
-            font-size: 24px;
+            font-size: clamp(18px, 4vw, 24px);
             font-weight: bold;
             color: #4CAF50;
         }
         
         .back-btn {
             display: inline-block;
-            margin-top: 20px;
+            margin-top: 15px;
             text-decoration: none;
             color: #4CAF50;
             font-weight: 500;
             transition: color 0.3s;
-            padding: 10px 20px;
+            padding: 10px 15px;
             border: 1px solid #4CAF50;
             border-radius: 5px;
+            font-size: clamp(14px, 3vw, 16px);
         }
         
-        .back-btn:hover {
+        .back-btn:hover,
+        .back-btn:focus {
             color: #388E3C;
             background-color: #f1f8e9;
         }
         
         .timer {
-            font-size: 48px;
+            font-size: clamp(32px, 8vw, 48px);
             font-weight: bold;
             color: #4CAF50;
             text-align: center;
-            margin: 20px 0;
+            margin: 15px 0;
         }
         
         .progress-bar {
@@ -296,52 +331,28 @@
             background-color: #f0f0f0;
             border-radius: 10px;
             overflow: hidden;
-            margin: 20px 0;
+            margin: 15px 0;
         }
         
         .progress {
             height: 100%;
             background: linear-gradient(to right, #4CAF50, #8BC34A);
-            width: 0%;
+            width: 100%;
             transition: width 0.5s;
         }
         
         .win-message {
             text-align: center;
-            padding: 20px;
+            padding: 15px;
             background: linear-gradient(135deg, #e0f7e9, #d4edda);
             border-radius: 10px;
-            margin: 20px 0;
+            margin: 15px 0;
             display: none;
         }
         
         .win-message h3 {
             color: #155724;
-            margin-bottom: 10px;
-        }
-        
-        @media (max-width: 768px) {
-            .camera-container {
-                height: 360px;
-            }
-            button {
-                min-width: 140px;
-                padding: 10px 15px;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .camera-container {
-                height: 280px;
-            }
-            .container {
-                padding: 15px;
-            }
-            button {
-                min-width: 120px;
-                padding: 8px 12px;
-                font-size: 14px;
-            }
+            margin-bottom: 8px;
         }
         
         .screen {
@@ -353,20 +364,21 @@
         }
         
         .object-icon {
-            font-size: 20px;
+            font-size: clamp(16px, 3vw, 20px);
         }
         
         .current-object-info {
             text-align: center;
-            padding: 15px;
+            padding: 12px;
             background: #FFF3E0;
             border-radius: 10px;
-            margin: 15px 0;
+            margin: 12px 0;
             border-left: 4px solid #FF9800;
+            font-size: clamp(14px, 3vw, 16px);
         }
         
         .object-requirements {
-            font-size: 18px;
+            font-size: clamp(16px, 3.5vw, 18px);
             font-weight: bold;
             color: #E65100;
         }
@@ -378,6 +390,61 @@
             background: #E3F2FD;
             border-radius: 5px;
             border-left: 4px solid #2196F3;
+            font-size: clamp(14px, 3vw, 16px);
+        }
+        /* Mejoras específicas para móviles */
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .camera-container {
+                height: 40vh;
+            }
+            button {
+                padding: 10px 15px;
+            }
+            .controls,
+            .grade-selector,
+            .object-list {
+                gap: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+                margin-top: 5px;
+            }
+            body {
+                padding: 5px;
+            }
+            .camera-container {
+                height: 35vh;
+                min-height: 200px;
+            }
+            button {
+                padding: 8px 12px;
+                min-width: 120px;
+            }
+            .object-item {
+                padding: 10px 12px;
+            }
+        }
+        /* Mejoras para tablets */
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .camera-container {
+                height: 45vh;
+            }
+        }
+        /* Mejora de accesibilidad para enfoque */
+        
+        button:focus,
+        .grade-btn:focus,
+        .back-btn:focus {
+            outline: 2px solid #4CAF50;
+            outline-offset: 2px;
         }
     </style>
 </head>
@@ -394,7 +461,7 @@
 
             <div class="instructions">
                 <p>En este juego, deberás encontrar objetos específicos y mostrarlos frente a la cámara en el menor tiempo posible.</p>
-                <ul style="margin-left: 20px; margin-top: 10px;">
+                <ul>
                     <li><strong>Kínder:</strong> 5 objetos simples, 60 segundos</li>
                     <li><strong>Primaria:</strong> 8 objetos, 45 segundos</li>
                     <li><strong>Secundaria:</strong> 10 objetos, 30 segundos</li>
@@ -418,7 +485,7 @@
                 <button id="start-btn"><i class="fas fa-play"></i> Comenzar Juego</button>
             </div>
 
-            <div style="text-align: center; margin-top: 30px;">
+            <div style="text-align: center; margin-top: 20px;">
                 <a href="juegolab.html" class="back-btn">← Volver a JuegoLab</a>
             </div>
         </div>
@@ -730,9 +797,20 @@
             } else {
                 // Activar cámara
                 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-                    navigator.mediaDevices.getUserMedia({
-                            video: true
-                        })
+                    // Configuración optimizada para móviles
+                    const constraints = {
+                        video: {
+                            facingMode: 'environment', // Preferir cámara trasera en móviles
+                            width: {
+                                ideal: 1280
+                            },
+                            height: {
+                                ideal: 720
+                            }
+                        }
+                    };
+
+                    navigator.mediaDevices.getUserMedia(constraints)
                         .then(function(mediaStream) {
                             stream = mediaStream;
                             cameraFeed.srcObject = mediaStream;
@@ -746,7 +824,23 @@
                         })
                         .catch(function(error) {
                             console.error("Error al acceder a la cámara: ", error);
-                            showMessage('Error al acceder a la cámara. Asegúrate de permitir el acceso.', 'error');
+                            // Intentar con configuración más básica si falla
+                            navigator.mediaDevices.getUserMedia({
+                                    video: true
+                                })
+                                .then(function(mediaStream) {
+                                    stream = mediaStream;
+                                    cameraFeed.srcObject = mediaStream;
+                                    cameraOverlay.style.display = 'none';
+                                    cameraActive = true;
+                                    startCameraBtn.innerHTML = '<i class="fas fa-video-slash"></i> Desactivar Cámara';
+                                    showMessage('Cámara activada. ¡Muestra los objetos frente a la cámara!', 'success');
+                                    startObjectDetection();
+                                })
+                                .catch(function(error) {
+                                    console.error("Error al acceder a la cámara: ", error);
+                                    showMessage('Error al acceder a la cámara. Asegúrate de permitir el acceso.', 'error');
+                                });
                         });
                 } else {
                     showMessage('Tu navegador no soporta el acceso a la cámara.', 'error');
